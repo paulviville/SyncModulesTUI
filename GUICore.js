@@ -74,12 +74,17 @@ export default class GUICore {
 	}
 
 	/**
-	 * Listens to a module change until the GUI is deleted.
+	 * Listens to a module change until the GUI is deleted. The controllers are redrawn after the
+	 * callback: callbacks only update this.params ( no lil-gui listen( ), which polls every frame ).
 	 * @param {string} change - module commands value
 	 * @param {import( "../SyncModules/Core/ModuleCore.js" ).ChangeCallback} callback
+	 * @param {ModuleCore} [module] - another module ( the registry ... ), this GUI module if omitted
 	 */
-	listen ( change, callback ) {
-		this.#unsubscribes.push( this.#module.setOnChange( change, callback ) );
+	listen ( change, callback, module = this.#module ) {
+		this.#unsubscribes.push( module.setOnChange( change, ( data, changed ) => {
+			callback( data, changed );
+			this.refresh( );
+		} ) );
 	}
 
 	/// overload in children, calling super.setCallbacks( )
@@ -97,8 +102,11 @@ export default class GUICore {
 		this.#folder.destroy( );
 	}
 
+	/**
+	 * Redraws every controller of the folder from this.params.
+	 */
 	refresh ( ) {
-
+		this.#folder.controllersRecursive( ).forEach( controller => controller.updateDisplay( ) );
 	}
 
 	/** @param {string} label */

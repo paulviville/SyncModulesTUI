@@ -18,8 +18,7 @@ export default class ScalarGUI extends GUICore {
 		this.params.value = module.value;
 
 		this.folder.add( this.params, 'value', 0, 1, 0.01 )
-		.onChange( this.#controlValue.bind( this ) )
-		.listen( );
+		.onChange( this.#controlValue.bind( this ) );
 	}
 
 	setCallbacks ( ) {

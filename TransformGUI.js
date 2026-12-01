@@ -2,80 +2,96 @@ import GUICore from './GUICore.js';
 import TransformModule from '../SyncModules/TransformModule.js';
 import GUITypes from './GUITypes.js';
 
-const indices = { x: 0, y: 1, z: 2, w: 3 };
-const axes = [ "x", "y", "z", "w" ];
+const DEGREES = 180 / Math.PI;
 
-function normalizeQuaternion( q, fixedAxis ) {
-	const fixedIndex = indices[ fixedAxis ];
-    const fixed = Math.max(-1, Math.min(1, q[fixedIndex]));
-    const scale = Math.sqrt(Math.max(0, 1 - fixed * fixed));
+/**
+ * Euler angles ( XYZ order, as three.js ) of a quaternion.
+ * @param {number[]} quaternion - [ x, y, z, w ]
+ * @returns {number[]} [ x, y, z ] in degrees
+ */
+export function quaternionToEuler ( [ x, y, z, w ] ) {
+	const m11 = 1 - 2 * ( y * y + z * z );
+	const m12 = 2 * ( x * y - w * z );
+	const m13 = 2 * ( x * z + w * y );
+	const m22 = 1 - 2 * ( x * x + z * z );
+	const m23 = 2 * ( y * z - w * x );
+	const m32 = 2 * ( y * z + w * x );
+	const m33 = 1 - 2 * ( x * x + y * y );
 
-    let lenSq = 0;
-    for (let i = 0; i < 4; i++) {
-        if (i !== fixedIndex) lenSq += q[i] * q[i];
-    }
+	const ey = Math.asin( Math.min( 1, Math.max( -1, m13 ) ) );
+	let ex, ez;
+	if ( Math.abs( m13 ) < 0.9999999 ) {
+		ex = Math.atan2( -m23, m33 );
+		ez = Math.atan2( -m12, m11 );
+	} else {
+		ex = Math.atan2( m32, m22 );
+		ez = 0;
+	}
 
-    const len = Math.sqrt(lenSq);
-
-    for (let i = 0; i < 4; i++) {
-        if (i !== fixedIndex) {
-            q[i] = len > 1e-8
-                ? q[i] / len * scale
-                : 0;
-        }
-    }
-
-    if (len <= 1e-8) {
-        q[(fixedIndex + 1) % 4] = scale;
-    }
-
-    return q;
+	return [ ex * DEGREES, ey * DEGREES, ez * DEGREES ];
 }
 
 /**
- * Translation, rotation ( quaternion kept normalized ) and scale sliders.
+ * Quaternion of Euler angles ( XYZ order, as three.js ).
+ * @param {number[]} euler - [ x, y, z ] in degrees
+ * @returns {number[]} [ x, y, z, w ]
+ */
+export function eulerToQuaternion ( [ x, y, z ] ) {
+	const c1 = Math.cos( x / DEGREES / 2 ), s1 = Math.sin( x / DEGREES / 2 );
+	const c2 = Math.cos( y / DEGREES / 2 ), s2 = Math.sin( y / DEGREES / 2 );
+	const c3 = Math.cos( z / DEGREES / 2 ), s3 = Math.sin( z / DEGREES / 2 );
+
+	return [
+		s1 * c2 * c3 + c1 * s2 * s3,
+		c1 * s2 * c3 - s1 * c2 * s3,
+		c1 * c2 * s3 + s1 * s2 * c3,
+		c1 * c2 * c3 - s1 * s2 * s3,
+	];
+}
+
+/**
+ * Translation, rotation ( Euler angles in degrees ) and scale sliders.
  */
 export default class TransformGUI extends GUICore {
 	static type = TransformModule.type;
-	
+
+	#sending = false; /// true while this GUI sends a change
+
+	/**
+	 * @param {TransformModule} module
+	 * @param {Object} parent - lil-gui instance or folder
+	 */
 	constructor ( module, parent ) {
 		super( module, parent );
 
-		const { translation: T, rotation: R, scale: S } = module.transform;
-		const translation = { x: T[ 0 ], y: T[ 1 ], z: T[ 2 ] };
-		const rotation = { x: R[ 0 ], y: R[ 1 ], z: R[ 2 ], w: R[ 3 ] };
-		const scale = { x: S[ 0 ], y: S[ 1 ], z: S[ 2 ] };
-		this.params.transform = { translation, rotation, scale	};
+		const translation = { x: 0, y: 0, z: 0 };
+		const rotation = { x: 0, y: 0, z: 0 }; /// degrees
+		const scale = { x: 1, y: 1, z: 1 };
+		this.params.transform = { translation, rotation, scale };
+		this.#updateTransform( module.transform );
 
-		const TRSFolder =  this.folder.addFolder( "Transform" );
+		const TRSFolder = this.folder.addFolder( "Transform" );
 		const TFolder = TRSFolder.addFolder( "Translation" );
 		const RFolder = TRSFolder.addFolder( "Rotation" );
 		const SFolder = TRSFolder.addFolder( "Scale" );
 
-		TFolder.add( translation, 'x', -10, 10, 0.01 ).listen( );
-		TFolder.add( translation, 'y', -10, 10, 0.01 ).listen( );
-		TFolder.add( translation, 'z', -10, 10, 0.01 ).listen( );
+		TFolder.add( translation, 'x', -10, 10, 0.01 );
+		TFolder.add( translation, 'y', -10, 10, 0.01 );
+		TFolder.add( translation, 'z', -10, 10, 0.01 );
 		TFolder.onChange( ( ) => {
 			this.#controlTransform( { translation: [ translation.x, translation.y, translation.z ] } );
 		} );
 
-		RFolder.add( rotation, 'x', -1, 1, 0.01 ).listen( );
-		RFolder.add( rotation, 'y', -1, 1, 0.01 ).listen( );
-		RFolder.add( rotation, 'z', -1, 1, 0.01 ).listen( );
-		RFolder.add( rotation, 'w', -1, 1, 0.01 ).listen( );
-
-		RFolder.onChange( ( { property: fixedAxis, value } ) => {
-			const q = normalizeQuaternion( [ rotation.x, rotation.y, rotation.z, rotation.w ], fixedAxis );
-			rotation.x = q[ 0 ];
-			rotation.y = q[ 1 ];
-			rotation.z = q[ 2 ];
-			rotation.w = q[ 3 ];
-			this.#controlTransform( { rotation: [ rotation.x, rotation.y, rotation.z, rotation.w ] } );
+		RFolder.add( rotation, 'x', -180, 180, 0.1 );
+		RFolder.add( rotation, 'y', -180, 180, 0.1 );
+		RFolder.add( rotation, 'z', -180, 180, 0.1 );
+		RFolder.onChange( ( ) => {
+			this.#controlTransform( { rotation: eulerToQuaternion( [ rotation.x, rotation.y, rotation.z ] ) } );
 		} );
 
-		SFolder.add( scale, 'x', -10, 10, 0.01 ).listen( );
-		SFolder.add( scale, 'y', -10, 10, 0.01 ).listen( );
-		SFolder.add( scale, 'z', -10, 10, 0.01 ).listen( );
+		SFolder.add( scale, 'x', 0.01, 10, 0.01 );
+		SFolder.add( scale, 'y', 0.01, 10, 0.01 );
+		SFolder.add( scale, 'z', 0.01, 10, 0.01 );
 		SFolder.onChange( ( ) => {
 			this.#controlTransform( { scale: [ scale.x, scale.y, scale.z ] } );
 		} );
@@ -90,42 +106,31 @@ export default class TransformGUI extends GUICore {
 		super.setCallbacks( );
 
 		this.listen( this.module.commands.updateTransform,
-			( { transform } ) => this.#updateTransform( transform ) 
+			( { transform } ) => this.#updateTransform( transform )
 		);
 	}
 
+	/** @param {import( "../SyncModules/TransformModule.js" ).Transform} transform */
 	#updateTransform ( transform ) {
-		if ( transform.translation ) 
-			this.#updateTranslation( transform.translation );
+		const { translation, rotation, scale } = this.params.transform;
 
-		if ( transform.rotation ) 
-			this.#updateRotation( transform.rotation );
+		if ( transform.translation )
+			[ translation.x, translation.y, translation.z ] = transform.translation;
 
-		if ( transform.scale ) 
-			this.#updateScale( transform.scale );
+		/// the angles being edited stay as typed: other angles can give the same quaternion
+		/// rounded to 0.0001 degree: the quaternion round trip adds float noise ( 45.00000000000001 )
+		if ( transform.rotation && !this.#sending )
+			[ rotation.x, rotation.y, rotation.z ] = quaternionToEuler( transform.rotation ).map( angle => Math.round( angle * 1e4 ) / 1e4 + 0 );
+
+		if ( transform.scale )
+			[ scale.x, scale.y, scale.z ] = transform.scale;
 	}
 
-	#updateTranslation ( translation ) {
-		this.params.transform.translation.x = translation[ 0 ];
-		this.params.transform.translation.y = translation[ 1 ];
-		this.params.transform.translation.z = translation[ 2 ];
-	}
-
-	#updateRotation ( rotation ) {
-		this.params.transform.rotation.x = rotation[ 0 ];
-		this.params.transform.rotation.y = rotation[ 1 ];
-		this.params.transform.rotation.z = rotation[ 2 ];
-		this.params.transform.rotation.w = rotation[ 3 ];
-	}
-
-	#updateScale ( scale ) {
-		this.params.transform.scale.x = scale[ 0 ];
-		this.params.transform.scale.y = scale[ 1 ];
-		this.params.transform.scale.z = scale[ 2 ];
-	}
-
+	/** @param {Partial<import( "../SyncModules/TransformModule.js" ).Transform>} transform */
 	#controlTransform ( transform ) {
+		this.#sending = true;
 		this.module.updateTransform( transform, true );
+		this.#sending = false;
 	}
 }
 

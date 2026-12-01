@@ -7,6 +7,7 @@ import GUITypes from './GUITypes.js';
  */
 export default class DirectionalLightGUI extends LightGUI {
 	static type = DirectionalLightModule.type;
+	static maxIntensity = 10;
 
 	/**
 	 * @param {DirectionalLightModule} module
@@ -19,9 +20,9 @@ export default class DirectionalLightGUI extends LightGUI {
 		this.#setTarget( module.target );
 
 		this.targetFolder = this.lightFolder.addFolder( "Target" );
-		this.targetFolder.add( this.params.target, 'x', -10, 10, 0.01 ).listen( );
-		this.targetFolder.add( this.params.target, 'y', -10, 10, 0.01 ).listen( );
-		this.targetFolder.add( this.params.target, 'z', -10, 10, 0.01 ).listen( );
+		this.targetFolder.add( this.params.target, 'x', -10, 10, 0.01 );
+		this.targetFolder.add( this.params.target, 'y', -10, 10, 0.01 );
+		this.targetFolder.add( this.params.target, 'z', -10, 10, 0.01 );
 		this.targetFolder.onChange( ( ) => {
 			this.#controlTarget( [
 				this.params.target.x,

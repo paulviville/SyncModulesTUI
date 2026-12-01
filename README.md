@@ -22,3 +22,29 @@ Import `index.js`: it registers every GUI in `GUITypes`. A module type without a
 3. in the constructor `( module, parent )`, initialize `this.params` from the module ( existing modules and late joiners ) and add the controllers to `this.folder`;
 4. send user changes with the module methods and `sync = true`;
 5. call `GUITypes.register( Class )` and add the file to `index.js`.
+
+## GUIs
+Every folder: label ( editable, synced ) and a delete button. Controllers are redrawn when the module changes ( no lil-gui `listen( )` polling ).
+
+| GUI | Module types | Controls |
+|---|---|---|
+| GUICore | any type without its own GUI ( ModuleCore, File, Points, Bezier, Skeleton ) | label |
+| ScalarGUI | ScalarModule | value, 0 to 1 |
+| Vector3GUI | Vector3Module | x, y, z |
+| TextGUI | TextModule | text |
+| SwitchGUI | SwitchModule | checkbox |
+| TriggerGUI | TriggerModule | trigger button, trigger count and last trigger time ( seen by this GUI ) |
+| TextLogGUI | TextLogModule | input, add, clear, one editable line and remove button per entry |
+| LineGUI | LineModule | origin, end |
+| TransformGUI | TransformModule, DisplaysModule | translation, rotation ( Euler degrees, XYZ ), scale ( 0.01 to 10 ) |
+| CameraGUI | CameraModule | transform, fov, aspect, near ( 0.001 to 10 ), far ( 0.1 to 1000 ) |
+| ObjectGUI | ObjectModule | transform, scene graph: parent ( root or a non-descendant object ), children, detach |
+| OPrimitiveGUI | OPrimitiveModule | object, primitive, color, alpha |
+| MeshGUI | MeshModule | object, glTF / glb import, mesh name |
+| ImageGUI, Image360GUI | ImageModule, Image360Module | object, image import ( png, jpg, jpeg, webp ), thumbnail, size |
+| LightGUI, AmbientLightGUI | ( abstract ), AmbientLightModule | object, color, intensity ( 0 to `static maxIntensity`: 100, ambient and directional 10 ) |
+| PointLightGUI | PointLightModule | light, decay, distance |
+| SpotLightGUI | SpotLightModule | point light, penumbra, angle |
+| DirectionalLightGUI | DirectionalLightModule | light, target |
+| GLTFGUI | *legacy* GLTFModule | import, file name, lock |
+| PrimitiveGUI | *legacy* PrimitiveModule | transform, primitive, color, alpha |

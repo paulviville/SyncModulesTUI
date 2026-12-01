@@ -94,6 +94,7 @@ export default class TextLogGUI extends GUICore {
 		controllers.text.updateDisplay( );
 	}
 
+	/** Removes every line. */
 	#clear ( ) {
 		for ( const UUID of [ ...this.#controllersMap.keys( ) ] ) {
 			this.#removeText( { UUID } );
@@ -122,6 +123,7 @@ export default class TextLogGUI extends GUICore {
 		this.module.updateText( textLog, true );
 	}
 
+	/** Clears the module ( synced ). */
 	#controlClear ( ) {
 		this.module.clear( true );
 	}

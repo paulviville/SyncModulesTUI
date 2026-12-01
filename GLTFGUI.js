@@ -4,62 +4,59 @@ import GLTFImportController from '../SyncModulesViews/Controllers/GLTFImportCont
 import GUITypes from './GUITypes.js';
 
 /**
- * glTF import button and file name.
+ * glTF import button, file name and lock ( a locked glTF can't be picked in the XR client ).
  * Legacy, kept for compatibility.
  */
 export default class GLTFGUI extends GUICore {
 	static type = GLTFModule.type;
-	
+
+	/**
+	 * @param {GLTFModule} module
+	 * @param {Object} parent - lil-gui instance or folder
+	 */
 	constructor ( module, parent ) {
 		super( module, parent );
 
-		this.params.gltf = "";
 		this.params.name = "";
-
+		this.params.lock = module.lock;
+		this.#updateFile( module.file );
 
 		const gltfImportController = new GLTFImportController( );
 		gltfImportController.setModule( module );
 
 		const gltfFolder = this.folder.addFolder( "Gltf" );
-		gltfFolder.add( { import: ( ) => {
-			/// move that crap to a utils later
-			gltfImportController.inputFile( );
-		// 	const input = document.createElement("input");
-		// 	input.type = "file";
-		// 	input.accept = ".png,.jpg";
-
-		// 	input.onchange = ( ) => {
-		// 		const file = input.files[ 0 ];
-		// 		if ( file === undefined )
-		// 			return;
-		// 		const reader = new FileReader( );
-		// 		reader.onload = ( ) => {
-		// 			const { result: image } = reader;
-		// 			this.#controlImage( image );
-		// 		};
-		// reader.readAsDataURL( file );
-		// 	};
-		// 	input.click();
-		} }, "import" );
-
-		gltfFolder.add( this.params, "name" ).listen( ).disable( );
+		gltfFolder.add( { import: ( ) => gltfImportController.inputFile( ) }, "import" );
+		gltfFolder.add( this.params, "name" ).disable( );
+		gltfFolder.add( this.params, "lock" ).onChange( ( lock ) => this.#controlLock( lock ) );
 	}
 
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
 		this.listen( this.module.commands.updateFile,
-			( { file } ) => this.#updateFile( file ) 
+			( { file } ) => this.#updateFile( file )
+		);
+		this.listen( this.module.commands.lock,
+			( { lock } ) => this.#setLock( lock )
 		);
 	}
 
-	#updateFile ( gltf ) {
-		this.params.name = gltf?.name ?? "<unnamed>";
+	/** @param {{ name?: string }} [file] - module file, empty before any import */
+	#updateFile ( file ) {
+		/// module.file is an empty object before any import
+		const empty = file === undefined || Object.keys( file ).length == 0;
+		this.params.name = empty ? "none" : file.name ?? "<unnamed>";
 	}
 
-	// #controlImage ( image ) {
-	// 	this.module.setImage( image, true );
-	// }
+	/** @param {boolean} lock */
+	#setLock ( lock ) {
+		this.params.lock = lock;
+	}
+
+	/** @param {boolean} lock */
+	#controlLock ( lock ) {
+		this.module.setLock( lock, true );
+	}
 }
 
 GUITypes.register( GLTFGUI );

@@ -18,8 +18,8 @@ export default class SpotLightGUI extends PointLightGUI {
 		this.params.angle = module.angle;
 		this.params.penumbra = module.penumbra;
 
-		const penumbraParam = this.lightFolder.add( this.params, "penumbra", 0, 1, 0.01 ).listen( );
-		const angleParam = this.lightFolder.add( this.params, "angle", 0, Math.PI / 2, 0.01 ).listen( );
+		const penumbraParam = this.lightFolder.add( this.params, "penumbra", 0, 1, 0.01 );
+		const angleParam = this.lightFolder.add( this.params, "angle", 0, Math.PI / 2, 0.01 );
 
 		penumbraParam.onChange( ( ) => { this.#controlPenumbra( this.params.penumbra ) } );
 		angleParam.onChange( ( ) => { this.#controlAngle( this.params.angle ) } );

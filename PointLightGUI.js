@@ -8,6 +8,10 @@ import GUITypes from './GUITypes.js';
 export default class PointLightGUI extends LightGUI {
 	static type = PointLightModule.type;
 
+	/**
+	 * @param {PointLightModule} module
+	 * @param {Object} parent - lil-gui instance or folder
+	 */
 	constructor ( module, parent ) {
 		super( module, parent );
 
@@ -15,8 +19,8 @@ export default class PointLightGUI extends LightGUI {
 		this.params.decay = module.decay;
 
 		// const pointFolder = this.folder.addFolder( "Point" );
-		const decayParam = this.lightFolder.add( this.params, "decay", 0, 100, 0.01 ).listen( );
-		const distanceParam = this.lightFolder.add( this.params, "distance", 0, 100, 0.01 ).listen( );
+		const decayParam = this.lightFolder.add( this.params, "decay", 0, 100, 0.01 );
+		const distanceParam = this.lightFolder.add( this.params, "distance", 0, 100, 0.01 );
 
 		decayParam.onChange( ( ) => { this.#controlDecay( this.params.decay ) } );
 		distanceParam.onChange( ( ) => { this.#controlDistance( this.params.distance ) } );
@@ -34,18 +38,22 @@ export default class PointLightGUI extends LightGUI {
 		);
 	}
 
+	/** @param {number} decay */
 	#setDecay ( decay ) {
 		this.params.decay = decay;
 	}
 
+	/** @param {number} distance */
 	#setDistance ( distance ) {
 		this.params.distance = distance;
 	}
 
+	/** @param {number} decay */
 	#controlDecay ( decay ) {
 		this.module.setDecay( decay, true );
 	}
 
+	/** @param {number} distance */
 	#controlDistance ( distance ) {
 		this.module.setDistance( distance, true );
 	}

@@ -22,10 +22,10 @@ export default class CameraGUI extends TransformGUI {
 		this.#updateCamera( module.camera );
 
 		const cameraFolder = this.folder.addFolder( "Camera" );
-		cameraFolder.add( this.params, "fov", 10, 170, 1 ).listen( );
-		cameraFolder.add( this.params, "aspect", 0.25, 4, 0.01 ).listen( );
-		cameraFolder.add( this.params, "near", 0.01, 10, 0.01 ).listen( );
-		cameraFolder.add( this.params, "far", 0.05, 100, 0.01 ).listen( );
+		cameraFolder.add( this.params, "fov", 10, 170, 1 );
+		cameraFolder.add( this.params, "aspect", 0.25, 4, 0.01 );
+		cameraFolder.add( this.params, "near", 0.001, 10, 0.001 );
+		cameraFolder.add( this.params, "far", 0.1, 1000, 0.1 );
 
 		cameraFolder.onChange( ( ) => {
 			const { fov, aspect, near, far } = this.params;

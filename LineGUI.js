@@ -22,9 +22,9 @@ export default class LineGUI extends GUICore {
 		const originFolder = this.folder.addFolder( "origin" );
 		const endFolder = this.folder.addFolder( "end" );
 
-		originFolder.add( this.params.origin, 'x', -10, 10, 0.01 ).listen( );
-		originFolder.add( this.params.origin, 'y', -10, 10, 0.01 ).listen( );
-		originFolder.add( this.params.origin, 'z', -10, 10, 0.01 ).listen( );
+		originFolder.add( this.params.origin, 'x', -10, 10, 0.01 );
+		originFolder.add( this.params.origin, 'y', -10, 10, 0.01 );
+		originFolder.add( this.params.origin, 'z', -10, 10, 0.01 );
 		originFolder.onChange( ( ) => {
 			this.#controlLine( { origin: [
 				this.params.origin.x,
@@ -33,9 +33,9 @@ export default class LineGUI extends GUICore {
 			] } );
 		} );
 
-		endFolder.add( this.params.end, 'x', -10, 10, 0.01 ).listen( );
-		endFolder.add( this.params.end, 'y', -10, 10, 0.01 ).listen( );
-		endFolder.add( this.params.end, 'z', -10, 10, 0.01 ).listen( );
+		endFolder.add( this.params.end, 'x', -10, 10, 0.01 );
+		endFolder.add( this.params.end, 'y', -10, 10, 0.01 );
+		endFolder.add( this.params.end, 'z', -10, 10, 0.01 );
 		endFolder.onChange( ( ) => {
 			this.#controlLine( { end: [
 				this.params.end.x,

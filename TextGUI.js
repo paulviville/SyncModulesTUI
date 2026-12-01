@@ -18,8 +18,7 @@ export default class TextGUI extends GUICore {
 		this.params.text = module.text ?? "";
 
 		this.folder.add( this.params, 'text' )
-		.onChange( this.#controlText.bind( this ) )
-		.listen( );
+		.onChange( this.#controlText.bind( this ) );
 	}
 
 	setCallbacks ( ) {

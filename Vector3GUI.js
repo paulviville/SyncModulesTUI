@@ -18,9 +18,9 @@ export default class Vector3GUI extends GUICore {
 		this.params.vector = { x: 0, y: 0, z: 0 };
 		this.#updateVector( module.vector );
 
-		this.folder.add( this.params.vector, 'x', -10, 10, 0.01 ).listen( );
-		this.folder.add( this.params.vector, 'y', -10, 10, 0.01 ).listen( );
-		this.folder.add( this.params.vector, 'z', -10, 10, 0.01 ).listen( );
+		this.folder.add( this.params.vector, 'x', -10, 10, 0.01 );
+		this.folder.add( this.params.vector, 'y', -10, 10, 0.01 );
+		this.folder.add( this.params.vector, 'z', -10, 10, 0.01 );
 		this.folder.onChange( ( ) => {
 			this.#controlVector( [
 				this.params.vector.x,

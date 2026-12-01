@@ -20,9 +20,9 @@ export default class PrimitiveGUI extends TransformGUI {
 		this.params.alpha = color[ 3 ];
 
 		const primitiveFolder = this.folder.addFolder( "Primitive" );
-		const primitiveParam = primitiveFolder.add( this.params, "primitive", primitiveTypes ).listen( );
-		const colorParam = primitiveFolder.addColor( this.params, "color" ).listen( );
-		const alphaParam = primitiveFolder.add( this.params, "alpha", 0, 1, 0.01 ).listen( );
+		const primitiveParam = primitiveFolder.add( this.params, "primitive", primitiveTypes );
+		const colorParam = primitiveFolder.addColor( this.params, "color" );
+		const alphaParam = primitiveFolder.add( this.params, "alpha", 0, 1, 0.01 );
 
 		colorParam.onChange( ( ) => { this.#controlColor( this.params.color, this.params.alpha ) } );
 		alphaParam.onChange( ( ) => { this.#controlColor( this.params.color, this.params.alpha ) } );

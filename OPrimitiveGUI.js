@@ -8,6 +8,10 @@ import GUITypes from './GUITypes.js';
 export default class OPrimitiveGUI extends ObjectGUI {
 	static type = OPrimitiveModule.type;
 
+	/**
+	 * @param {OPrimitiveModule} module
+	 * @param {Object} parent - lil-gui instance or folder
+	 */
 	constructor ( module, parent ) {
 		super( module, parent );
 
@@ -19,9 +23,9 @@ export default class OPrimitiveGUI extends ObjectGUI {
 		this.params.alpha = color[ 3 ];
 
 		const primitiveFolder = this.folder.addFolder( "Primitive" );
-		const primitiveParam = primitiveFolder.add( this.params, "primitive", primitiveTypes ).listen( );
-		const colorParam = primitiveFolder.addColor( this.params, "color" ).listen( );
-		const alphaParam = primitiveFolder.add( this.params, "alpha", 0, 1, 0.01 ).listen( );
+		const primitiveParam = primitiveFolder.add( this.params, "primitive", primitiveTypes );
+		const colorParam = primitiveFolder.addColor( this.params, "color" );
+		const alphaParam = primitiveFolder.add( this.params, "alpha", 0, 1, 0.01 );
 
 		colorParam.onChange( ( ) => { this.#controlColor( this.params.color, this.params.alpha ) } );
 		alphaParam.onChange( ( ) => { this.#controlColor( this.params.color, this.params.alpha ) } );
@@ -40,19 +44,26 @@ export default class OPrimitiveGUI extends ObjectGUI {
 		);
 	}
 
+	/** @param {string} primitive */
 	#setPrimitive ( primitive ) {
 		this.params.primitive = primitive;
 	}
 
+	/** @param {number[]} color - rgba, 0 to 1 */
 	#setColor ( color ) {
 		this.params.color.forEach( ( _, i ) => this.params.color[ i ] = color[ i ] ?? 0 );
 		this.params.alpha = color[ 3 ];
 	}
 
+	/** @param {string} primitive */
 	#controlPrimitive ( primitive ) {
 		this.module.setPrimitive( primitive, true );
 	}
 
+	/**
+	 * @param {number[]} color - rgb, 0 to 1
+	 * @param {number} alpha
+	 */
 	#controlColor ( color, alpha ) {
 		this.module.setColor( [ ...color, alpha ], true );
 	}
