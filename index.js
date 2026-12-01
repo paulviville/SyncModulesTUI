@@ -18,6 +18,7 @@ export { default as LineGUI } from "./LineGUI.js";
 export { default as MeshGUI } from "./MeshGUI.js";
 export { default as ObjectGUI } from "./ObjectGUI.js";
 export { default as OPrimitiveGUI } from "./OPrimitiveGUI.js";
+export { default as PingGUI } from "./PingGUI.js";
 export { default as PointLightGUI } from "./PointLightGUI.js";
 export { default as ScalarGUI } from "./ScalarGUI.js";
 export { default as SpotLightGUI } from "./SpotLightGUI.js";

@@ -34,6 +34,7 @@ Every folder: label ( editable ), lock checkbox ( both synced ) and a delete but
 | TextGUI | TextModule | text |
 | SwitchGUI | SwitchModule | checkbox |
 | TriggerGUI | TriggerModule | trigger button, trigger count and last trigger time ( seen by this GUI ) |
+| PingGUI | PingModule | local id, ping button, one round trip line per ponger, clear ( local ) |
 | TextLogGUI | TextLogModule | input, add, clear, one editable line and remove button per entry |
 | LineGUI | LineModule | origin, end |
 | TransformGUI | TransformModule, DisplaysModule | translation, rotation ( Euler degrees, XYZ ), scale ( 0.01 to 10 ) |
