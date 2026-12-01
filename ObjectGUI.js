@@ -1,8 +1,12 @@
 import TransformGUI from "./TransformGUI.js";
 import ObjectModule from "../SyncModules/ObjectModule.js";
+import GUITypes from './GUITypes.js';
 
+/**
+ * Same as TransformGUI for now.
+ */
 export default class ObjectGUI extends TransformGUI {
-	static type = "ObjectModule";
+	static type = ObjectModule.type;
 	
 	constructor ( module, parent ) {
 		super( module, parent );
@@ -28,7 +32,7 @@ export default class ObjectGUI extends TransformGUI {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		//this.module.setOnChange( this.module.commands.updateCamera,
+		//this.listen( this.module.commands.updateCamera,
 		//	( camera ) => this.#updateCamera( camera ) 
 		//);
 	}
@@ -48,3 +52,5 @@ export default class ObjectGUI extends TransformGUI {
 	//	this.module.updateCamera( camera, true );
 	//}
 }
+
+GUITypes.register( ObjectGUI );

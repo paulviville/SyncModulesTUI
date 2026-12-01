@@ -1,5 +1,6 @@
 import GUICore from './GUICore.js';
 import TransformModule from '../SyncModules/TransformModule.js';
+import GUITypes from './GUITypes.js';
 
 const indices = { x: 0, y: 1, z: 2, w: 3 };
 const axes = [ "x", "y", "z", "w" ];
@@ -31,6 +32,9 @@ function normalizeQuaternion( q, fixedAxis ) {
     return q;
 }
 
+/**
+ * Translation, rotation ( quaternion kept normalized ) and scale sliders.
+ */
 export default class TransformGUI extends GUICore {
 	static type = TransformModule.type;
 	
@@ -83,8 +87,10 @@ export default class TransformGUI extends GUICore {
 	}
 
 	setCallbacks ( ) {
-		this.module.setOnChange( this.module.commands.updateTransform,
-			( transform ) => this.#updateTransform( transform ) 
+		super.setCallbacks( );
+
+		this.listen( this.module.commands.updateTransform,
+			( { transform } ) => this.#updateTransform( transform ) 
 		);
 	}
 
@@ -122,3 +128,5 @@ export default class TransformGUI extends GUICore {
 		this.module.updateTransform( transform, true );
 	}
 }
+
+GUITypes.register( TransformGUI );

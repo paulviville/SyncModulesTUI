@@ -1,5 +1,6 @@
 import GUICore from './GUICore.js';
 import TextLogModule from '../SyncModules/TextLogModule.js';
+import GUITypes from './GUITypes.js';
 
 /**
  * GUI of a TextLogModule: an input to add entries, a clear button, and the entries in order,
@@ -34,16 +35,16 @@ export default class TextLogGUI extends GUICore {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.addText,
-			( textLog ) => { this.#addText( textLog ) }
+		this.listen( this.module.commands.addText,
+			( { textLog } ) => { this.#addText( textLog ) }
 		);
-		this.module.setOnChange( this.module.commands.removeText,
-			( textLog ) => { this.#removeText( textLog ) }
+		this.listen( this.module.commands.removeText,
+			( { textLog } ) => { this.#removeText( textLog ) }
 		);
-		this.module.setOnChange( this.module.commands.updateText,
-			( textLog ) => { this.#updateText( textLog ) }
+		this.listen( this.module.commands.updateText,
+			( { textLog } ) => { this.#updateText( textLog ) }
 		);
-		this.module.setOnChange( this.module.commands.clear,
+		this.listen( this.module.commands.clear,
 			( ) => { this.#clear( ) }
 		);
 	}
@@ -125,3 +126,5 @@ export default class TextLogGUI extends GUICore {
 		this.module.clear( true );
 	}
 }
+
+GUITypes.register( TextLogGUI );

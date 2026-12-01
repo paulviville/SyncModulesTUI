@@ -1,63 +1,131 @@
-import GUI from '../three/libs/lil-gui.module.min.js';
-
 import ModuleCore from '../SyncModules/Core/ModuleCore.js';
+import GUITypes from './GUITypes.js';
 
+/**
+ * Base class of the lil-gui editors: one folder per module, titled with its label, with an
+ * editable label field.
+ *
+ * Subclasses:
+ * - set `static type` to the type of the module they edit,
+ * - listen to the module changes in setCallbacks with this.listen, calling super.setCallbacks( ),
+ *   ( called by the GUICore constructor, before the subclass constructor body runs ),
+ * - initialize their params from the module in the constructor ( existing modules, late joiners ),
+ * - send changes with the module methods and sync = true,
+ * - call GUITypes.register( Class ) after the class and add the file to index.js.
+ */
 export default class GUICore {
 	static type = ModuleCore.type;
 
-	#module; 
+	/// false hides the label field ( registry )
+	static editableLabel = true;
+
+	#module;
 	#folder;
 	#guiParams = {
 
 	}
+	#labelController;
 	#deleteController;
+	#unsubscribes = [ ];
 
-	constructor ( module, parent  ) {
+	/**
+	 * @param {ModuleCore} module
+	 * @param {Object} parent - lil-gui instance or folder
+	 */
+	constructor ( module, parent ) {
 		this.#module = module;
-		this.#folder = parent.addFolder( `${ module.type } \n- ${ module.UUID }` );
+		this.#folder = parent.addFolder( GUICore.#title( module ) );
+
+		if ( this.constructor.editableLabel ) {
+			this.#guiParams.label = module.label;
+			this.#labelController = this.#folder.add( this.#guiParams, "label" )
+				.onFinishChange( ( label ) => this.#controlLabel( label ) );
+		}
+
+		this.listen( module.commands.setLabel,
+			( { label } ) => this.#setLabel( label )
+		);
 
 		this.setCallbacks( );
-		// this.#folder.close( );
 	}
 
+	/** @returns {ModuleCore} */
 	get module ( ) {
 		return this.#module;
 	}
 
+	/** @returns {Object} lil-gui folder of the module */
 	get folder ( ) {
 		return this.#folder;
 	}
 
+	/** @returns {Object} values edited by the controllers */
 	get params ( ) {
 		return this.#guiParams;
 	}
 
-	/// overload in children
-	#setModule ( module ) {
-		this.#module = module;
-		
-		this.setCallbacks( );
-	}
-
-	get onDelete ( ) {
-		//return on
-	} 
-
+	/**
+	 * Adds a delete button calling onDelete.
+	 * @param {( ) => void} onDelete
+	 */
 	set onDelete ( onDelete ) {
+		this.#deleteController?.destroy( );
 		this.#deleteController = this.#folder.add( { delete: onDelete }, "delete" );
 	}
 
-	/// overload in children
-	setCallbacks ( ) {
+	/**
+	 * Listens to a module change until the GUI is deleted.
+	 * @param {string} change - module commands value
+	 * @param {import( "../SyncModules/Core/ModuleCore.js" ).ChangeCallback} callback
+	 */
+	listen ( change, callback ) {
+		this.#unsubscribes.push( this.#module.setOnChange( change, callback ) );
+	}
 
+	/// overload in children, calling super.setCallbacks( )
+	setCallbacks ( ) {
 		return;
 	}
 
+	/**
+	 * Stops listening to the module and removes the folder.
+	 */
 	delete ( ) {
+		this.#unsubscribes.forEach( unsubscribe => unsubscribe( ) );
+		this.#unsubscribes.length = 0;
+
 		this.#folder.destroy( );
 	}
 
 	refresh ( ) {
 
 	}
+
+	/** @param {string} label */
+	#setLabel ( label ) {
+		this.#folder.title( GUICore.#title( this.#module ) );
+
+		if ( this.#labelController ) {
+			this.#guiParams.label = label;
+			this.#labelController.updateDisplay( );
+		}
+	}
+
+	/** @param {string} label */
+	#controlLabel ( label ) {
+		if ( label != this.#module.label ) {
+			this.#module.setLabel( label, true );
+		}
+	}
+
+	/**
+	 * @param {ModuleCore} module
+	 * @returns {string} label, type when different, UUID
+	 */
+	static #title ( module ) {
+		const { label, type, UUID } = module;
+		return `${ label }${ label != type ? ` ( ${ type } )` : "" } \n- ${ UUID }`;
+	}
 }
+
+GUITypes.register( GUICore );

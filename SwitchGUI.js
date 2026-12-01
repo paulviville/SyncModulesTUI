@@ -1,6 +1,10 @@
 import SwitchModule from "../SyncModules/SwitchModule.js";
 import GUICore from "./GUICore.js";
+import GUITypes from './GUITypes.js';
 
+/**
+ * Checkbox.
+ */
 export default class SwitchGUI extends GUICore {
 	static type = SwitchModule.type;
 
@@ -15,7 +19,9 @@ export default class SwitchGUI extends GUICore {
 	}
 
 	setCallbacks ( ) {
-		this.module.setOnChange( this.module.commands.toggle,
+		super.setCallbacks( );
+
+		this.listen( this.module.commands.toggle,
 			( { value } ) => this.#toggle( value )
 		);
 	}
@@ -28,3 +34,5 @@ export default class SwitchGUI extends GUICore {
 		this.module.toggle( value, true );
 	}
 }
+
+GUITypes.register( SwitchGUI );

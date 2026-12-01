@@ -1,6 +1,10 @@
 import TransformGUI from "./TransformGUI.js";
 import ImageModule from "../SyncModules/ImageModule.js";
+import GUITypes from './GUITypes.js';
 
+/**
+ * Transform, plus an image import button ( png, jpg ).
+ */
 export default class ImageGUI extends TransformGUI {
 	static type = ImageModule.type;
 	
@@ -34,7 +38,7 @@ export default class ImageGUI extends TransformGUI {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.setImage,
+		this.listen( this.module.commands.setImage,
 			( { image } ) => this.#setImage( image ) 
 		);
 	}
@@ -47,3 +51,5 @@ export default class ImageGUI extends TransformGUI {
 		this.module.setImage( image, true );
 	}
 }
+
+GUITypes.register( ImageGUI );

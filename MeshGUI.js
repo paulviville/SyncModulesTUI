@@ -1,7 +1,11 @@
 import MeshModule from '../SyncModules/MeshModule.js';
 import ObjectGUI from './ObjectGUI.js';
 import GLTFImportController from '../SyncModulesViews/Controllers/GLTFImportController.js';
+import GUITypes from './GUITypes.js';
 
+/**
+ * Transform, plus a glTF / glb import button and the mesh name.
+ */
 export default class MeshGUI extends ObjectGUI {
 	static type = MeshModule.type;
 
@@ -23,8 +27,8 @@ export default class MeshGUI extends ObjectGUI {
 		super.setCallbacks( );
 
 
-		this.module.setOnChange( this.module.commands.setData,
-			( data  ) => this.#updateName( data  ) 
+		this.listen( this.module.commands.setData,
+			( { data } ) => this.#updateName( data ) 
 		);
 	}
 
@@ -35,6 +39,8 @@ export default class MeshGUI extends ObjectGUI {
 	}
 
 	#updateName ( data ) {
-		this.params.name = data.name ?? "unnamed";
+		this.params.name = data?.name ?? "unnamed";
 	}
 }
+
+GUITypes.register( MeshGUI );

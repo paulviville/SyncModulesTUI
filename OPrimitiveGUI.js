@@ -1,6 +1,10 @@
 import OPrimitiveModule from '../SyncModules/OPrimitiveModule.js';
 import ObjectGUI from './ObjectGUI.js';
+import GUITypes from './GUITypes.js';
 
+/**
+ * Transform, plus primitive type, color and alpha.
+ */
 export default class OPrimitiveGUI extends ObjectGUI {
 	static type = OPrimitiveModule.type;
 
@@ -27,12 +31,12 @@ export default class OPrimitiveGUI extends ObjectGUI {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.setPrimitive,
-			( transform ) => this.#setPrimitive( transform ) 
+		this.listen( this.module.commands.setPrimitive,
+			( { primitive } ) => this.#setPrimitive( primitive ) 
 		);
 
-		this.module.setOnChange( this.module.commands.setColor,
-			( color ) => this.#setColor( color ) 
+		this.listen( this.module.commands.setColor,
+			( { color } ) => this.#setColor( color ) 
 		);
 	}
 
@@ -41,7 +45,7 @@ export default class OPrimitiveGUI extends ObjectGUI {
 	}
 
 	#setColor ( color ) {
-		this.params.color.forEach( ( _, i ) => this.params.color[ i ] = color[ i ] || 0 * 255 );
+		this.params.color.forEach( ( _, i ) => this.params.color[ i ] = color[ i ] ?? 0 );
 		this.params.alpha = color[ 3 ];
 	}
 
@@ -53,3 +57,5 @@ export default class OPrimitiveGUI extends ObjectGUI {
 		this.module.setColor( [ ...color, alpha ], true );
 	}
 }
+
+GUITypes.register( OPrimitiveGUI );

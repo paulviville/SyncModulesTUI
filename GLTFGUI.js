@@ -1,7 +1,12 @@
 import GUICore from './GUICore.js';
 import GLTFModule from "../SyncModules/GLTFModule.js";
 import GLTFImportController from '../SyncModulesViews/Controllers/GLTFImportController.js';
+import GUITypes from './GUITypes.js';
 
+/**
+ * glTF import button and file name.
+ * Legacy, kept for compatibility.
+ */
 export default class GLTFGUI extends GUICore {
 	static type = GLTFModule.type;
 	
@@ -43,16 +48,18 @@ export default class GLTFGUI extends GUICore {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.updateFile,
-			( gltf ) => this.#updateFile( gltf ) 
+		this.listen( this.module.commands.updateFile,
+			( { file } ) => this.#updateFile( file ) 
 		);
 	}
 
 	#updateFile ( gltf ) {
-		this.params.name = gltf.name ?? "<unnamed>";
+		this.params.name = gltf?.name ?? "<unnamed>";
 	}
 
 	// #controlImage ( image ) {
 	// 	this.module.setImage( image, true );
 	// }
 }
+
+GUITypes.register( GLTFGUI );

@@ -1,51 +1,67 @@
-import AmbientLightGUI from "./AmbientLightGUI.js";
-import CameraGUI from "./CameraGUI.js";
-import DirectionalLightGUI from "./DirectionalLightGUI.js";
-import GLTFGUI from "./GLTFGUI.js";
-import GUICore from "./GUICore.js"
-import Image360GUI from "./Image360GUI.js";
-import ImageGUI from "./ImageGUI.js";
-import LightGUI from "./LightGUI.js";
-import LineGUI from "./LineGUI.js";
-import MeshGUI from "./MeshGUI.js";
-import ObjectGUI from "./ObjectGUI.js";
-import OPrimitiveGUI from "./OPrimitiveGUI.js";
-import PointLightGUI from "./PointLightGUI.js";
-import PrimitiveGUI from "./PrimitiveGUI.js";
-import ScalarGUI from "./ScalarGUI.js"
-import SpotLightGUI from "./SpotLightGUI.js";
-import SwitchGUI from "./SwitchGUI.js";
-import TextGUI from "./TextGUI.js";
-import TextLogGUI from "./TextLogGUI.js";
-import TransformGUI from "./TransformGUI.js";
-import TriggerGUI from "./TriggerGui.js";
-import Vector3GUI from "./Vector3GUI.js";
+const types = new Map( ); /// module type -> GUI class
 
+/**
+ * Registry of GUI classes by module type, used by GUIRegistry to create GUIs.
+ * Each GUI file registers its class when imported: import SyncModulesTUI/index.js to get all of them.
+ */
 const GUITypes = {
-	[ GUICore.type ]: GUICore,
-	[ ScalarGUI.type ]: ScalarGUI,
-	[ Vector3GUI.type ]: Vector3GUI,
-	[ TransformGUI.type ]: TransformGUI,
-	[ PrimitiveGUI.type ]: PrimitiveGUI,
-	[ CameraGUI.type ]: CameraGUI,
-	[ TriggerGUI.type ]: TriggerGUI,
-	[ SwitchGUI.type ]: SwitchGUI,
-	[ TextGUI.type ]: TextGUI,
-	[ ImageGUI.type ]: ImageGUI,
-	[ Image360GUI.type ]: Image360GUI,
-	[ LineGUI.type ]: LineGUI,
-	[ TextLogGUI.type ]: TextLogGUI,
-	// [ LightGUI.type ]: LightGUI,
-	[ PointLightGUI.type ]: PointLightGUI,
-	[ AmbientLightGUI.type ]: AmbientLightGUI,
-	[ SpotLightGUI.type ]: SpotLightGUI,
-	[ DirectionalLightGUI.type ]: DirectionalLightGUI,
-	[ GLTFGUI.type ]: GLTFGUI,
-	[ ObjectGUI.type ]: ObjectGUI,
-	[ OPrimitiveGUI.type ]: OPrimitiveGUI,
-	[ MeshGUI.type ]: MeshGUI,
-};
-Object.freeze( GUITypes );
+	/**
+	 * Registers a GUI class under its static type ( the type of the module it edits ).
+	 * Registering the same class again is a no-op ( a file imported twice ).
+	 * @param {typeof import( "./GUICore.js" ).default} GUI
+	 * @returns {typeof import( "./GUICore.js" ).default} GUI
+	 * @throws {Error} if another class already uses the type
+	 */
+	register ( GUI ) {
+		const type = GUI.type;
+		const registered = types.get( type );
+
+		if ( registered === GUI ) {
+			return GUI;
+		}
+
+		if ( registered !== undefined ) {
+			throw new Error( `GUITypes.register: ${ type } is already registered by another class` );
+		}
+
+		types.set( type, GUI );
+		return GUI;
+	},
+
+	/**
+	 * @param {string} type - module type
+	 * @returns {typeof import( "./GUICore.js" ).default|undefined}
+	 */
+	get ( type ) {
+		return types.get( type );
+	},
+
+	/**
+	 * @param {string} type - module type
+	 * @returns {boolean}
+	 */
+	has ( type ) {
+		return types.has( type );
+	},
+
+	/**
+	 * GUI class of a module: the one of its type, or of its closest parent type with a GUI.
+	 * @param {import( "../SyncModules/Core/ModuleCore.js" ).default} module
+	 * @returns {typeof import( "./GUICore.js" ).default|undefined}
+	 */
+	getForModule ( module ) {
+		for ( let Module = module.constructor; Module?.type !== undefined; Module = Object.getPrototypeOf( Module ) ) {
+			const GUI = types.get( Module.type );
+			if ( GUI !== undefined ) {
+				return GUI;
+			}
+		}
+	},
+
+	/** @returns {string[]} module types with a GUI */
+	get list ( ) {
+		return [ ...types.keys( ) ];
+	}
+}
+
 export default GUITypes;
-
-

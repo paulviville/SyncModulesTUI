@@ -1,6 +1,10 @@
 import LightModule from '../SyncModules/LightModule.js';
 import TransformGUI from './TransformGUI.js';
+import GUITypes from './GUITypes.js';
 
+/**
+ * Transform, plus light color and intensity in the Light folder ( lightFolder, used by children ).
+ */
 export default class LightGUI extends TransformGUI {
 	static type = LightModule.type;
 
@@ -23,12 +27,12 @@ export default class LightGUI extends TransformGUI {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.setColor,
-			( color ) => this.#setColor( color ) 
+		this.listen( this.module.commands.setColor,
+			( { color } ) => this.#setColor( color ) 
 		);
 
-		this.module.setOnChange( this.module.commands.setIntensity,
-			( intensity ) => this.#setIntensity( intensity ) 
+		this.listen( this.module.commands.setIntensity,
+			( { intensity } ) => this.#setIntensity( intensity ) 
 		);
 	}
 
@@ -48,3 +52,5 @@ export default class LightGUI extends TransformGUI {
 		this.module.setColor( [ ...color ], true );
 	}
 }
+
+GUITypes.register( LightGUI );

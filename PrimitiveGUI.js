@@ -1,6 +1,11 @@
 import PrimitiveModule from '../SyncModules/PrimitiveModule.js';
 import TransformGUI from './TransformGUI.js';
+import GUITypes from './GUITypes.js';
 
+/**
+ * Transform, plus primitive type, color and alpha.
+ * Legacy, kept for compatibility.
+ */
 export default class PrimitiveGUI extends TransformGUI {
 	static type = PrimitiveModule.type;
 
@@ -27,12 +32,12 @@ export default class PrimitiveGUI extends TransformGUI {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.updatePrimitive,
-			( transform ) => this.#updatePrimitive( transform ) 
+		this.listen( this.module.commands.updatePrimitive,
+			( { primitive } ) => this.#updatePrimitive( primitive ) 
 		);
 
-		this.module.setOnChange( this.module.commands.updateColor,
-			( color ) => this.#updateColor( color ) 
+		this.listen( this.module.commands.updateColor,
+			( { color } ) => this.#updateColor( color ) 
 		);
 	}
 
@@ -41,7 +46,7 @@ export default class PrimitiveGUI extends TransformGUI {
 	}
 
 	#updateColor ( color ) {
-		this.params.color.forEach( ( _, i ) => this.params.color[ i ] = color[ i ] || 0 * 255 );
+		this.params.color.forEach( ( _, i ) => this.params.color[ i ] = color[ i ] ?? 0 );
 		this.params.alpha = color[ 3 ];
 	}
 
@@ -53,3 +58,5 @@ export default class PrimitiveGUI extends TransformGUI {
 		this.module.updateColor( [ ...color, alpha ], true );
 	}
 }
+
+GUITypes.register( PrimitiveGUI );

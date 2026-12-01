@@ -1,6 +1,10 @@
 import PointLightModule from '../SyncModules/PointLightModule.js';
 import LightGUI from './LightGUI.js';
+import GUITypes from './GUITypes.js';
 
+/**
+ * Light, plus decay and distance.
+ */
 export default class PointLightGUI extends LightGUI {
 	static type = PointLightModule.type;
 
@@ -21,12 +25,12 @@ export default class PointLightGUI extends LightGUI {
 	setCallbacks ( ) {
 		super.setCallbacks( );
 
-		this.module.setOnChange( this.module.commands.setDistance,
-			( distance ) => this.#setDistance( distance ) 
+		this.listen( this.module.commands.setDistance,
+			( { distance } ) => this.#setDistance( distance ) 
 		);
 
-		this.module.setOnChange( this.module.commands.setDecay,
-			( decay ) => this.#setDecay( decay ) 
+		this.listen( this.module.commands.setDecay,
+			( { decay } ) => this.#setDecay( decay ) 
 		);
 	}
 
@@ -46,3 +50,5 @@ export default class PointLightGUI extends LightGUI {
 		this.module.setDistance( distance, true );
 	}
 }
+
+GUITypes.register( PointLightGUI );

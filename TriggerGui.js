@@ -1,6 +1,10 @@
 import TriggerModule from "../SyncModules/TriggerModule.js";
 import GUICore from "./GUICore.js";
+import GUITypes from './GUITypes.js';
 
+/**
+ * Trigger button.
+ */
 export default class TriggerGUI extends GUICore {
 	static type = TriggerModule.type;
 
@@ -14,3 +18,5 @@ export default class TriggerGUI extends GUICore {
 		this.module.trigger( true );
 	}
 }
+
+GUITypes.register( TriggerGUI );
