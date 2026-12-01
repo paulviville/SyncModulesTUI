@@ -22,8 +22,6 @@ export default class GUIRegistry extends GUICore {
 	}
 
 	setCallbacks ( ) {
-		console.log( `GUIRegistry - setCallbacks` );
-
 		this.module.setOnChange( this.module.commands.addModule,
 			( moduleData ) => this.#addModuleGUI( moduleData ) 
 		);
@@ -37,8 +35,6 @@ export default class GUIRegistry extends GUICore {
 	}
 
 	#addModuleGUI ( moduleData ) {
-		console.log( `GUIRegistry - #addModuleGUI` );
-
 		const { type, UUID } = moduleData;
 		const module = this.module.getModule( UUID );
 

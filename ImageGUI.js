@@ -5,7 +5,6 @@ export default class ImageGUI extends TransformGUI {
 	static type = ImageModule.type;
 	
 	constructor ( module, parent ) {
-		console.log( "imagegui")
 		super( module, parent );
 
 		this.params.image = "";

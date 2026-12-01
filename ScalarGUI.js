@@ -25,7 +25,6 @@ export default class ScalarGUI extends GUICore {
 	}
 
 	#controlValue ( value ) {
-		console.log( this, value );
 		this.module.updateValue( value, true );
 	}
 }

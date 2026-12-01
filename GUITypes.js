@@ -45,7 +45,6 @@ const GUITypes = {
 	[ OPrimitiveGUI.type ]: OPrimitiveGUI,
 	[ MeshGUI.type ]: MeshGUI,
 };
-console.log( SpotLightGUI.type )
 Object.freeze( GUITypes );
 export default GUITypes;
 
