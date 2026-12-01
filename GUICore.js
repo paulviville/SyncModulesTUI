@@ -3,7 +3,7 @@ import GUITypes from './GUITypes.js';
 
 /**
  * Base class of the lil-gui editors: one folder per module, titled with its label, with an
- * editable label field.
+ * editable label field and a lock checkbox ( both synced ).
  *
  * Subclasses:
  * - set `static type` to the type of the module they edit,
@@ -19,12 +19,16 @@ export default class GUICore {
 	/// false hides the label field ( registry )
 	static editableLabel = true;
 
+	/// false hides the lock checkbox ( registry )
+	static lockable = true;
+
 	#module;
 	#folder;
 	#guiParams = {
 
 	}
 	#labelController;
+	#lockController;
 	#deleteController;
 	#unsubscribes = [ ];
 
@@ -42,8 +46,17 @@ export default class GUICore {
 				.onFinishChange( ( label ) => this.#controlLabel( label ) );
 		}
 
+		if ( this.constructor.lockable ) {
+			this.#guiParams.lock = module.lock;
+			this.#lockController = this.#folder.add( this.#guiParams, "lock" )
+				.onChange( ( lock ) => this.#controlLock( lock ) );
+		}
+
 		this.listen( module.commands.setLabel,
 			( { label } ) => this.#setLabel( label )
+		);
+		this.listen( module.commands.setLock,
+			( { lock } ) => this.#setLock( lock )
 		);
 
 		this.setCallbacks( );
@@ -117,6 +130,16 @@ export default class GUICore {
 			this.#guiParams.label = label;
 			this.#labelController.updateDisplay( );
 		}
+	}
+
+	/** @param {boolean} lock */
+	#setLock ( lock ) {
+		this.#guiParams.lock = lock;
+	}
+
+	/** @param {boolean} lock */
+	#controlLock ( lock ) {
+		this.#module.setLock( lock, true );
 	}
 
 	/** @param {string} label */

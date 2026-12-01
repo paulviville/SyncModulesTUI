@@ -14,7 +14,7 @@ import GUIRegistry from "./SyncModulesTUI/index.js";
 const guiRegistry = new GUIRegistry( modulesRegistry, gui ); /// gui: lil-gui instance or folder
 ```
 
-Import `index.js`: it registers every GUI in `GUITypes`. A module type without a GUI of its own uses the GUI of its closest parent type ( `GUICore` at least ). Each module gets a folder titled with its label, an editable label field and a delete button.
+Import `index.js`: it registers every GUI in `GUITypes`. A module type without a GUI of its own uses the GUI of its closest parent type ( `GUICore` at least ). Each module gets a folder titled with its label, an editable label field, a lock checkbox and a delete button.
 
 ## Writing a GUI
 1. extend `GUICore` or a child, set `static type` to the module type;
@@ -24,7 +24,7 @@ Import `index.js`: it registers every GUI in `GUITypes`. A module type without a
 5. call `GUITypes.register( Class )` and add the file to `index.js`.
 
 ## GUIs
-Every folder: label ( editable, synced ) and a delete button. Controllers are redrawn when the module changes ( no lil-gui `listen( )` polling ).
+Every folder: label ( editable ), lock checkbox ( both synced ) and a delete button. Controllers are redrawn when the module changes ( no lil-gui `listen( )` polling ).
 
 | GUI | Module types | Controls |
 |---|---|---|
@@ -46,5 +46,5 @@ Every folder: label ( editable, synced ) and a delete button. Controllers are re
 | PointLightGUI | PointLightModule | light, decay, distance |
 | SpotLightGUI | SpotLightModule | point light, penumbra, angle |
 | DirectionalLightGUI | DirectionalLightModule | light, target |
-| GLTFGUI | *legacy* GLTFModule | import, file name, lock |
+| GLTFGUI | *legacy* GLTFModule | import, file name ( its lock checkbox sends LOCK ) |
 | PrimitiveGUI | *legacy* PrimitiveModule | transform, primitive, color, alpha |

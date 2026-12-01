@@ -11,6 +11,7 @@ import GUITypes from "./GUITypes.js";
 export default class GUIRegistry extends GUICore {
 	static type = ModulesRegistry.type;
 	static editableLabel = false;
+	static lockable = false;
 
 	#guis = new Map( ); /// module UUID -> GUI
 
