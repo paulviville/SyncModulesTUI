@@ -5,7 +5,7 @@ lil-gui based side bar for syncmodules management
 ## Usage
 Add this repository as a submodule named `SyncModulesTUI` at the root of a client, next to:
 - `SyncModules` ( modules ),
-- `SyncModulesViews` ( `Controllers/GLTFImportController.js`, used by GLTFGUI and MeshGUI ),
+- `SyncModulesViews` ( `Controllers/GLBImportController.js`, used by ObjectGUI and MeshGUI; `Controllers/GLTFImportController.js`, used by GLTFGUI ),
 - `three` ( used by `SyncModulesViews` ).
 
 ```js
@@ -39,9 +39,9 @@ Every folder: label ( editable ), lock checkbox ( both synced ) and a delete but
 | LineGUI | LineModule | origin, end |
 | TransformGUI | TransformModule, DisplaysModule | translation, rotation ( Euler degrees, XYZ ), scale ( 0.01 to 10 ) |
 | CameraGUI | CameraModule | transform, fov, aspect, near ( 0.001 to 10 ), far ( 0.1 to 1000 ) |
-| ObjectGUI | ObjectModule | transform, scene graph: parent ( root or a non-descendant object ), children, detach |
+| ObjectGUI | ObjectModule | transform, scene graph: parent ( root or a non-descendant object ), children, detach, glb import as children ( split ), delete with children |
 | OPrimitiveGUI | OPrimitiveModule | object, primitive, color, alpha |
-| MeshGUI | MeshModule | object, glTF / glb import, mesh name |
+| MeshGUI | MeshModule | object, glb import ( whole file ), mesh name |
 | ImageGUI, Image360GUI | ImageModule, Image360Module | object, image import ( png, jpg, jpeg, webp ), thumbnail, size |
 | LightGUI, AmbientLightGUI | ( abstract ), AmbientLightModule | object, color, intensity ( 0 to `static maxIntensity`: 100, ambient and directional 10 ) |
 | PointLightGUI | PointLightModule | light, decay, distance |

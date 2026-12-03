@@ -1,10 +1,10 @@
 import MeshModule from '../SyncModules/MeshModule.js';
 import ObjectGUI from './ObjectGUI.js';
-import GLTFImportController from '../SyncModulesViews/Controllers/GLTFImportController.js';
+import GLBImportController from '../SyncModulesViews/Controllers/GLBImportController.js';
 import GUITypes from './GUITypes.js';
 
 /**
- * Object, plus a glTF / glb import button and the mesh name.
+ * Object, plus a glb import button ( whole file in this module ) and the mesh name.
  */
 export default class MeshGUI extends ObjectGUI {
 	static type = MeshModule.type;
@@ -34,11 +34,13 @@ export default class MeshGUI extends ObjectGUI {
 		);
 	}
 
-	/** Imports a glTF / glb file into the module ( synced ). */
-	#import ( ) {
-		const gltfImportController = new GLTFImportController( );
-		gltfImportController.setModule( this.module );
-		gltfImportController.inputFile( );
+	/** Imports a glb file chosen by the user into the module ( synced ). */
+	async #import ( ) {
+		const controller = new GLBImportController( this.module.registry );
+		const file = await controller.pickFile( );
+		if ( file !== undefined ) {
+			await controller.importAsMesh( file, { module: this.module } );
+		}
 	}
 
 	/** @param {{ name?: string }} [data] - module data, undefined before any import */

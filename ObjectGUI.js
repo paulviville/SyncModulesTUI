@@ -1,12 +1,14 @@
 import TransformGUI from "./TransformGUI.js";
 import ObjectModule from "../SyncModules/ObjectModule.js";
 import GUITypes from './GUITypes.js';
+import GLBImportController from '../SyncModulesViews/Controllers/GLBImportController.js';
 
 const ROOT_UUID = "00000000-0000-0000-0000-000000000000";
 
 /**
  * Transform, plus the "Scene graph" folder: parent choice ( root or another ObjectModule that is
- * not a descendant ), children list and a detach button. Parent changes are synced.
+ * not a descendant ), children list, detach button, glb import as children ( split into modules )
+ * and removal with all descendants. Every change is synced.
  */
 export default class ObjectGUI extends TransformGUI {
 	static type = ObjectModule.type;
@@ -26,6 +28,8 @@ export default class ObjectGUI extends TransformGUI {
 			parent: module.parent,
 			children: "",
 			detach: ( ) => this.#controlParent( ROOT_UUID ),
+			importSplit: ( ) => this.#importSplit( ),
+			deleteTree: ( ) => this.#deleteTree( ),
 		};
 		this.#updateChildren( );
 
@@ -35,6 +39,8 @@ export default class ObjectGUI extends TransformGUI {
 		this.#parentController.onChange( ( parentUUID ) => this.#controlParent( parentUUID ) );
 		this.#childrenController = folder.add( this.params.sceneGraph, "children" ).disable( );
 		folder.add( this.params.sceneGraph, "detach" );
+		folder.add( this.params.sceneGraph, "importSplit" ).name( "import glb ( split )" );
+		folder.add( this.params.sceneGraph, "deleteTree" ).name( "delete with children" );
 		folder.close( );
 
 		/// labels of the other modules can change: options are rebuilt when the folder is opened
@@ -153,6 +159,28 @@ export default class ObjectGUI extends TransformGUI {
 		/// refused ( cycle, unknown parent ): show the actual parent again
 		this.params.sceneGraph.parent = this.module.parent;
 		this.refresh( );
+	}
+
+	/** Imports a glb chosen by the user, one module per visible node, under this module. */
+	async #importSplit ( ) {
+		const registry = this.module.registry;
+		if ( registry === undefined ) {
+			return;
+		}
+
+		const controller = new GLBImportController( registry );
+		const file = await controller.pickFile( );
+		if ( file !== undefined ) {
+			await controller.importSplit( file, { parent: this.module } );
+		}
+	}
+
+	/** Removes this module and all its descendants ( synced ). */
+	#deleteTree ( ) {
+		const registry = this.module.registry;
+		if ( registry !== undefined ) {
+			new GLBImportController( registry ).removeTree( this.module.UUID );
+		}
 	}
 
 	/**

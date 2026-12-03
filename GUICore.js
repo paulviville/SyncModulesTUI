@@ -31,6 +31,7 @@ export default class GUICore {
 	#lockController;
 	#deleteController;
 	#unsubscribes = [ ];
+	#deleted = false;
 
 	/**
 	 * @param {ModuleCore} module
@@ -95,6 +96,11 @@ export default class GUICore {
 	 */
 	listen ( change, callback, module = this.#module ) {
 		this.#unsubscribes.push( module.setOnChange( change, ( data, changed ) => {
+			/// a change being notified reaches every listener registered when it started,
+			/// including a GUI deleted by an earlier listener ( registry removeModule )
+			if ( this.#deleted ) {
+				return;
+			}
 			callback( data, changed );
 			this.refresh( );
 		} ) );
@@ -109,6 +115,7 @@ export default class GUICore {
 	 * Stops listening to the module and removes the folder.
 	 */
 	delete ( ) {
+		this.#deleted = true;
 		this.#unsubscribes.forEach( unsubscribe => unsubscribe( ) );
 		this.#unsubscribes.length = 0;
 
