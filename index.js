@@ -9,6 +9,7 @@ export { default as GUITypes } from "./GUITypes.js";
 export { default as GUIRegistry, default } from "./GUIRegistry.js";
 
 export { default as AmbientLightGUI } from "./AmbientLightGUI.js";
+export { default as AvatarGUI } from "./AvatarGUI.js";
 export { default as CameraGUI } from "./CameraGUI.js";
 export { default as DirectionalLightGUI } from "./DirectionalLightGUI.js";
 export { default as Image360GUI } from "./Image360GUI.js";
