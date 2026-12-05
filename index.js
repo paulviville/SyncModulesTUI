@@ -9,6 +9,7 @@ export { default as GUITypes } from "./GUITypes.js";
 export { default as GUIRegistry, default } from "./GUIRegistry.js";
 
 export { default as AmbientLightGUI } from "./AmbientLightGUI.js";
+export { default as AudioGUI } from "./AudioGUI.js";
 export { default as AvatarGUI } from "./AvatarGUI.js";
 export { default as CameraGUI } from "./CameraGUI.js";
 export { default as DirectionalLightGUI } from "./DirectionalLightGUI.js";
@@ -21,6 +22,7 @@ export { default as ObjectGUI } from "./ObjectGUI.js";
 export { default as OPrimitiveGUI } from "./OPrimitiveGUI.js";
 export { default as PingGUI } from "./PingGUI.js";
 export { default as PointLightGUI } from "./PointLightGUI.js";
+export { default as PositionalAudioGUI } from "./PositionalAudioGUI.js";
 export { default as ScalarGUI } from "./ScalarGUI.js";
 export { default as SpotLightGUI } from "./SpotLightGUI.js";
 export { default as SwitchGUI } from "./SwitchGUI.js";

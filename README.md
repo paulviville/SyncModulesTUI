@@ -5,7 +5,7 @@ lil-gui based side bar for syncmodules management
 ## Usage
 Add this repository as a submodule named `SyncModulesTUI` at the root of a client, next to:
 - `SyncModules` ( modules ),
-- `SyncModulesViews` ( `Controllers/GLBImportController.js`, used by ObjectGUI and MeshGUI; `Controllers/GLTFImportController.js`, used by GLTFGUI ),
+- `SyncModulesViews` ( `Controllers/GLBImportController.js`, used by ObjectGUI and MeshGUI; `Controllers/AudioImportController.js`, used by AudioGUI; `Controllers/GLTFImportController.js`, used by GLTFGUI ),
 - `three` ( used by `SyncModulesViews` ).
 
 ```js
@@ -43,6 +43,8 @@ Every folder: label ( editable ), lock checkbox ( both synced ) and a delete but
 | OPrimitiveGUI | OPrimitiveModule | object, primitive, color, alpha |
 | AvatarGUI | AvatarModule | object, part per role ( none or a child ), tracked per role |
 | MeshGUI | MeshModule | object, glb import ( whole file ), mesh name |
+| AudioGUI | AudioModule | object, audio import, file name, state, play / pause / stop, loop, volume ( 0 to 1 ) |
+| PositionalAudioGUI | PositionalAudioModule | audio, ref / max distance, rolloff, distance model, cone angles and outer gain, helper ( local ) |
 | ImageGUI, Image360GUI | ImageModule, Image360Module | object, image import ( png, jpg, jpeg, webp ), thumbnail, size |
 | LightGUI, AmbientLightGUI | ( abstract ), AmbientLightModule | object, color, intensity ( 0 to `static maxIntensity`: 100, ambient and directional 10 ) |
 | PointLightGUI | PointLightModule | light, decay, distance |
