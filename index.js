@@ -18,6 +18,7 @@ export { default as ImageGUI } from "./ImageGUI.js";
 export { default as LightGUI } from "./LightGUI.js";
 export { default as LineGUI } from "./LineGUI.js";
 export { default as MeshGUI } from "./MeshGUI.js";
+export { default as NoteGUI } from "./NoteGUI.js";
 export { default as ObjectGUI } from "./ObjectGUI.js";
 export { default as OPrimitiveGUI } from "./OPrimitiveGUI.js";
 export { default as PingGUI } from "./PingGUI.js";

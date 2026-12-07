@@ -43,6 +43,7 @@ Every folder: label ( editable ), lock checkbox ( both synced ) and a delete but
 | OPrimitiveGUI | OPrimitiveModule | object, primitive, color, alpha |
 | AvatarGUI | AvatarModule | object, part per role ( none or a child ), tracked per role |
 | MeshGUI | MeshModule | object, glb import ( whole file ), mesh name |
+| NoteGUI | NoteModule | object, text ( several lines ) |
 | AudioGUI | AudioModule | object, audio import, file name, state, play / pause / stop, loop, volume ( 0 to 1 ) |
 | PositionalAudioGUI | PositionalAudioModule | audio, ref / max distance, rolloff, distance model, cone angles and outer gain, helper ( local ) |
 | ImageGUI, Image360GUI | ImageModule, Image360Module | object, image import ( png, jpg, jpeg, webp ), thumbnail, size |
