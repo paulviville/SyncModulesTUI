@@ -1,4 +1,4 @@
-import AudioModule from '../SyncModules/AudioModule.js';
+import AudioModule from '../SyncModules/audio/AudioModule.js';
 import ObjectGUI from './ObjectGUI.js';
 import AudioImportController from '../SyncModulesViews/Controllers/AudioImportController.js';
 import GUITypes from './GUITypes.js';

@@ -1,6 +1,6 @@
 import TransformGUI from "./TransformGUI.js";
 import GUITypes from './GUITypes.js';
-import CameraModule from "../SyncModules/CameraModule.js";
+import CameraModule from "../SyncModules/legacy/CameraModule.js";
 
 /**
  * Transform, plus fov, aspect, near and far.
@@ -42,7 +42,7 @@ export default class CameraGUI extends TransformGUI {
 		);
 	}
 
-	/** @param {import( "../SyncModules/CameraModule.js" ).Camera} camera */
+	/** @param {import( "../SyncModules/legacy/CameraModule.js" ).Camera} camera */
 	#updateCamera ( { fov, aspect, near, far } ) {
 		if ( fov !== undefined )
 			this.params.fov = fov;
@@ -54,7 +54,7 @@ export default class CameraGUI extends TransformGUI {
 			this.params.far = far;
 	}
 
-	/** @param {import( "../SyncModules/CameraModule.js" ).Camera} camera */
+	/** @param {import( "../SyncModules/legacy/CameraModule.js" ).Camera} camera */
 	#controlCamera ( camera ) {
 		this.module.updateCamera( camera, true );
 	}

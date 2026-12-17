@@ -1,6 +1,6 @@
 import GUICore from './GUICore.js';
 import GUITypes from './GUITypes.js';
-import PingModule from '../SyncModules/PingModule.js';
+import PingModule from '../SyncModules/values/PingModule.js';
 
 /**
  * Ping button, this instance's localUUID, and the "Pongs" folder: one line per ponger with its

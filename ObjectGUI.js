@@ -1,5 +1,5 @@
 import TransformGUI from "./TransformGUI.js";
-import ObjectModule from "../SyncModules/ObjectModule.js";
+import ObjectModule from "../SyncModules/objects/ObjectModule.js";
 import GUITypes from './GUITypes.js';
 import GLBImportController from '../SyncModulesViews/Controllers/GLBImportController.js';
 

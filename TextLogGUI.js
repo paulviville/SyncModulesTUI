@@ -1,5 +1,5 @@
 import GUICore from './GUICore.js';
-import TextLogModule from '../SyncModules/TextLogModule.js';
+import TextLogModule from '../SyncModules/values/TextLogModule.js';
 import GUITypes from './GUITypes.js';
 
 /**

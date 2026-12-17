@@ -1,4 +1,4 @@
-import AvatarModule from '../SyncModules/AvatarModule.js';
+import AvatarModule from '../SyncModules/objects/AvatarModule.js';
 import ObjectGUI from './ObjectGUI.js';
 import GUITypes from './GUITypes.js';
 

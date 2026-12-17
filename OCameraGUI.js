@@ -1,6 +1,6 @@
 import ObjectGUI from "./ObjectGUI.js";
 import GUITypes from './GUITypes.js';
-import OCameraModule from "../SyncModules/OCameraModule.js";
+import OCameraModule from "../SyncModules/objects/OCameraModule.js";
 
 /**
  * Transform and scene graph, plus fov, aspect, near and far.
@@ -42,7 +42,7 @@ export default class OCameraGUI extends ObjectGUI {
 		);
 	}
 
-	/** @param {import( "../SyncModules/OCameraModule.js" ).Camera} camera */
+	/** @param {import( "../SyncModules/objects/OCameraModule.js" ).Camera} camera */
 	#updateCamera ( { fov, aspect, near, far } ) {
 		if ( fov !== undefined )
 			this.params.fov = fov;
@@ -54,7 +54,7 @@ export default class OCameraGUI extends ObjectGUI {
 			this.params.far = far;
 	}
 
-	/** @param {import( "../SyncModules/OCameraModule.js" ).Camera} camera */
+	/** @param {import( "../SyncModules/objects/OCameraModule.js" ).Camera} camera */
 	#controlCamera ( camera ) {
 		this.module.updateCamera( camera, true );
 	}

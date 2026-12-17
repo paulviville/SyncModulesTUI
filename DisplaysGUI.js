@@ -1,6 +1,6 @@
 import ObjectGUI from "./ObjectGUI.js";
 import GUITypes from './GUITypes.js';
-import DisplaysModule from "../SyncModules/DisplaysModule.js";
+import DisplaysModule from "../SyncModules/objects/DisplaysModule.js";
 
 /// two 2.95 x 2 m walls, seen from -z ( layout of SyncModules_Display )
 const defaultGeometries = [
@@ -78,7 +78,7 @@ export default class DisplaysGUI extends ObjectGUI {
 		[ params.x, params.y, params.z ] = eye;
 	}
 
-	/** @param {import( "../SyncModules/DisplaysModule.js" ).DisplayGeometry[]} geometries */
+	/** @param {import( "../SyncModules/objects/DisplaysModule.js" ).DisplayGeometry[]} geometries */
 	#setGeometries ( geometries ) {
 		this.params.displays.geometries = geometries.map( ( { label } ) => label ).join( ", " ) || "none";
 	}

@@ -1,6 +1,6 @@
 import GUICore from './GUICore.js';
 import GUITypes from './GUITypes.js';
-import TextModule from '../SyncModules/TextModule.js';
+import TextModule from '../SyncModules/values/TextModule.js';
 
 /**
  * Text field, synced on each keystroke.

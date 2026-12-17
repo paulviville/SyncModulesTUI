@@ -1,4 +1,4 @@
-import SwitchModule from "../SyncModules/SwitchModule.js";
+import SwitchModule from "../SyncModules/values/SwitchModule.js";
 import GUICore from "./GUICore.js";
 import GUITypes from './GUITypes.js';
 

@@ -1,5 +1,5 @@
 import GUICore from './GUICore.js';
-import GLTFModule from "../SyncModules/GLTFModule.js";
+import GLTFModule from "../SyncModules/objects/GLTFModule.js";
 import GLTFImportController from '../SyncModulesViews/Controllers/GLTFImportController.js';
 import GUITypes from './GUITypes.js';
 

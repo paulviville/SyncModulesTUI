@@ -1,5 +1,5 @@
 import ObjectGUI from "./ObjectGUI.js";
-import ImageModule from "../SyncModules/ImageModule.js";
+import ImageModule from "../SyncModules/objects/ImageModule.js";
 import GUITypes from './GUITypes.js';
 
 /**

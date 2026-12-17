@@ -1,4 +1,4 @@
-import SpotLightModule from '../SyncModules/SpotLightModule.js';
+import SpotLightModule from '../SyncModules/lights/SpotLightModule.js';
 import PointLightGUI from './PointLightGUI.js';
 import GUITypes from './GUITypes.js';
 

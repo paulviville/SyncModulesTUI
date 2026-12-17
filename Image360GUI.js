@@ -1,5 +1,5 @@
 import ImageGUI from "./ImageGUI.js";
-import Image360Module from "../SyncModules/Image360Module.js";
+import Image360Module from "../SyncModules/objects/Image360Module.js";
 import GUITypes from './GUITypes.js';
 
 /**

@@ -1,4 +1,4 @@
-import DirectionalLightModule from '../SyncModules/DirectionalLightModule.js';
+import DirectionalLightModule from '../SyncModules/lights/DirectionalLightModule.js';
 import LightGUI from './LightGUI.js';
 import GUITypes from './GUITypes.js';
 

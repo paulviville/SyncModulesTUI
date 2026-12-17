@@ -1,5 +1,5 @@
 import ObjectGUI from "./ObjectGUI.js";
-import NoteModule from "../SyncModules/NoteModule.js";
+import NoteModule from "../SyncModules/values/NoteModule.js";
 import GUITypes from './GUITypes.js';
 
 /**

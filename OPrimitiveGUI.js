@@ -1,4 +1,4 @@
-import OPrimitiveModule from '../SyncModules/OPrimitiveModule.js';
+import OPrimitiveModule from '../SyncModules/objects/OPrimitiveModule.js';
 import ObjectGUI from './ObjectGUI.js';
 import GUITypes from './GUITypes.js';
 

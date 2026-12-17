@@ -1,5 +1,5 @@
 import GUICore from './GUICore.js';
-import TransformModule from '../SyncModules/TransformModule.js';
+import TransformModule from '../SyncModules/objects/TransformModule.js';
 import GUITypes from './GUITypes.js';
 
 const DEGREES = 180 / Math.PI;
@@ -110,7 +110,7 @@ export default class TransformGUI extends GUICore {
 		);
 	}
 
-	/** @param {import( "../SyncModules/TransformModule.js" ).Transform} transform */
+	/** @param {import( "../SyncModules/objects/TransformModule.js" ).Transform} transform */
 	#updateTransform ( transform ) {
 		const { translation, rotation, scale } = this.params.transform;
 
@@ -126,7 +126,7 @@ export default class TransformGUI extends GUICore {
 			[ scale.x, scale.y, scale.z ] = transform.scale;
 	}
 
-	/** @param {Partial<import( "../SyncModules/TransformModule.js" ).Transform>} transform */
+	/** @param {Partial<import( "../SyncModules/objects/TransformModule.js" ).Transform>} transform */
 	#controlTransform ( transform ) {
 		this.#sending = true;
 		this.module.updateTransform( transform, true );

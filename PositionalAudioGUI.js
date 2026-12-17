@@ -1,4 +1,4 @@
-import PositionalAudioModule from '../SyncModules/PositionalAudioModule.js';
+import PositionalAudioModule from '../SyncModules/audio/PositionalAudioModule.js';
 import AudioGUI from './AudioGUI.js';
 import GUITypes from './GUITypes.js';
 
@@ -73,7 +73,7 @@ export default class PositionalAudioGUI extends AudioGUI {
 		);
 	}
 
-	/** @param {Partial<import( "../SyncModules/PositionalAudioModule.js" ).DirectionalCone>} cone */
+	/** @param {Partial<import( "../SyncModules/audio/PositionalAudioModule.js" ).DirectionalCone>} cone */
 	#controlCone ( cone ) {
 		this.module.setDirectionalCone( cone, true );
 	}

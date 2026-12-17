@@ -1,6 +1,6 @@
 import GUICore from './GUICore.js';
 import GUITypes from './GUITypes.js';
-import LineModule from '../SyncModules/LineModule.js';
+import LineModule from '../SyncModules/legacy/LineModule.js';
 
 /**
  * origin and end x, y, z sliders from -10 to 10.

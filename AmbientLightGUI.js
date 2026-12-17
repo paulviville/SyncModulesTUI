@@ -1,4 +1,4 @@
-import AmbientLightModule from '../SyncModules/AmbientLightModule.js';
+import AmbientLightModule from '../SyncModules/lights/AmbientLightModule.js';
 import LightGUI from './LightGUI.js';
 import GUITypes from './GUITypes.js';
 

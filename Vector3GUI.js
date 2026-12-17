@@ -1,6 +1,6 @@
 import GUICore from './GUICore.js';
 import GUITypes from './GUITypes.js';
-import Vector3Module from '../SyncModules/Vector3Module.js';
+import Vector3Module from '../SyncModules/values/Vector3Module.js';
 
 /**
  * x, y, z sliders from -10 to 10.

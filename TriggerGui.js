@@ -1,4 +1,4 @@
-import TriggerModule from "../SyncModules/TriggerModule.js";
+import TriggerModule from "../SyncModules/values/TriggerModule.js";
 import GUICore from "./GUICore.js";
 import GUITypes from './GUITypes.js';
 

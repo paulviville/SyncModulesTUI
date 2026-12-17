@@ -1,6 +1,6 @@
 import GUICore from './GUICore.js';
 import GUITypes from './GUITypes.js';
-import ScalarModule from '../SyncModules/ScalarModule.js';
+import ScalarModule from '../SyncModules/values/ScalarModule.js';
 
 /**
  * Slider from 0 to 1.

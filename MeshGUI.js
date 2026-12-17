@@ -1,4 +1,4 @@
-import MeshModule from '../SyncModules/MeshModule.js';
+import MeshModule from '../SyncModules/objects/MeshModule.js';
 import ObjectGUI from './ObjectGUI.js';
 import GLBImportController from '../SyncModulesViews/Controllers/GLBImportController.js';
 import GUITypes from './GUITypes.js';

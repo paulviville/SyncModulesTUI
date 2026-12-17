@@ -1,4 +1,4 @@
-import PrimitiveModule from '../SyncModules/PrimitiveModule.js';
+import PrimitiveModule from '../SyncModules/objects/PrimitiveModule.js';
 import TransformGUI from './TransformGUI.js';
 import GUITypes from './GUITypes.js';
 
