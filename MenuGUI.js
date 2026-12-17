@@ -12,6 +12,7 @@ const NONE = "";
  * Unknown UUIDs ( item not received yet, removed item ) are skipped until the registry adds them.
  * A dropdown of the registry modules and an "attach" button attach a module ( synced ). The dropdown
  * is updated on registry and menu changes, not on label changes.
+ * Each item GUI gets a "detach" button ( synced ). Unknown UUIDs have no GUI, so no button.
  */
 export default class MenuGUI extends GUICore {
 	static type = MenuModule.type;
@@ -162,6 +163,7 @@ export default class MenuGUI extends GUICore {
 				gui.ancestors = ancestors;
 			}
 			gui.setRegistry( registry );
+			gui.folder.add( { detach: ( ) => this.module.detachModules( [ UUID ], true ) }, "detach" );
 			this.#items.push( gui );
 		}
 	}
