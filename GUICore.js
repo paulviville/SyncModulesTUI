@@ -32,6 +32,7 @@ export default class GUICore {
 	#deleteController;
 	#unsubscribes = [ ];
 	#deleted = false;
+	#registry; /// ModulesRegistry of the module, set by GUIRegistry
 
 	/**
 	 * @param {ModuleCore} module
@@ -71,6 +72,19 @@ export default class GUICore {
 	/** @returns {Object} lil-gui folder of the module */
 	get folder ( ) {
 		return this.#folder;
+	}
+
+	/**
+	 * Called by GUIRegistry right after the constructor. Overload to use the registry, calling super.
+	 * @param {import( "../SyncModules/Core/ModulesRegistry.js" ).default} registry
+	 */
+	setRegistry ( registry ) {
+		this.#registry = registry;
+	}
+
+	/** @returns {import( "../SyncModules/Core/ModulesRegistry.js" ).default|undefined} */
+	get _registry ( ) {
+		return this.#registry;
 	}
 
 	/** @returns {Object} values edited by the controllers */

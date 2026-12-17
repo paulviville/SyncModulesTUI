@@ -74,6 +74,7 @@ export default class GUIRegistry extends GUICore {
 
 		const GUI = GUITypes.getForModule( module ) ?? GUICore;
 		const gui = new GUI( module, this.folder );
+		gui.setRegistry( this.module );
 		gui.onDelete = ( ) => { this.module.removeModule( module.UUID, true ) };
 
 		this.#guis.set( UUID, gui );
