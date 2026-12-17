@@ -2,16 +2,22 @@ import MenuModule from "../SyncModules/menu/MenuModule.js";
 import GUICore from "./GUICore.js";
 import GUITypes from './GUITypes.js';
 
+/// dropdown value of "no module" ( lil-gui options cannot hold null )
+const NONE = "";
+
 /**
  * Menu: an "Items" folder with the GUIs of the attached modules, in order ( submenus nested ).
  * The items keep their own GUI in the GUIRegistry list too, where they are deleted.
  * Items are rebuilt on every change ( menus are mostly static, lil-gui only appends ).
  * Unknown UUIDs ( item not received yet, removed item ) are skipped until the registry adds them.
+ * A dropdown of the registry modules and an "attach" button attach a module ( synced ). The dropdown
+ * is updated on registry and menu changes, not on label changes.
  */
 export default class MenuGUI extends GUICore {
 	static type = MenuModule.type;
 
 	#itemsFolder;
+	#attachController;
 	#items = [ ]; /// nested GUIs, in order
 	#ancestors = new Set( ); /// UUIDs of the menus containing this one ( cycle guard )
 
@@ -21,6 +27,11 @@ export default class MenuGUI extends GUICore {
 	 */
 	constructor ( module, parent ) {
 		super( module, parent );
+
+		this.params.module = NONE;
+		this.params.attach = ( ) => this.#controlAttach( this.params.module );
+		this.#attachController = this.folder.add( this.params, "module", { "( none )": NONE } );
+		this.folder.add( this.params, "attach" );
 
 		this.#itemsFolder = this.folder.addFolder( "Items" );
 	}
@@ -78,9 +89,49 @@ export default class MenuGUI extends GUICore {
 	 * @param {string} [removedUUID]
 	 */
 	#onRegistryChange ( UUID, removedUUID ) {
+		this.#updateAttachOptions( removedUUID );
 		if ( this.module.modules.includes( UUID ) ) {
 			this.#rebuild( removedUUID );
 		}
+	}
+
+	/**
+	 * Dropdown options: registry modules not attached yet, this menu excluded. Label -> UUID,
+	 * duplicated labels are numbered.
+	 * @param {string} [removedUUID] - module being removed, still in the registry
+	 */
+	#updateAttachOptions ( removedUUID ) {
+		const registry = this._registry;
+		const attached = new Set( [ ...this.module.modules, this.module.UUID, registry.UUID, removedUUID ] );
+
+		const options = { "( none )": NONE };
+		for ( const [ UUID, module ] of registry.modules ) {
+			if ( attached.has( UUID ) ) {
+				continue;
+			}
+
+			const text = `${ module.label } ( ${ module.type } )`;
+			let name = text;
+			for ( let i = 2; options[ name ] !== undefined; ++i ) {
+				name = `${ text } ${ i }`;
+			}
+			options[ name ] = UUID;
+		}
+
+		if ( !Object.values( options ).includes( this.params.module ) ) {
+			this.params.module = NONE;
+		}
+		/// options( ) replaces the controller
+		this.#attachController = this.#attachController.options( options );
+	}
+
+	/** @param {string} UUID - NONE does nothing */
+	#controlAttach ( UUID ) {
+		if ( UUID == NONE ) {
+			return;
+		}
+
+		this.module.attachModules( [ UUID ], true );
 	}
 
 	#clearItems ( ) {
@@ -96,6 +147,7 @@ export default class MenuGUI extends GUICore {
 		}
 
 		this.#clearItems( );
+		this.#updateAttachOptions( removedUUID );
 
 		const ancestors = new Set( [ ...this.#ancestors, this.module.UUID ] );
 		for ( const UUID of this.module.modules ) {
